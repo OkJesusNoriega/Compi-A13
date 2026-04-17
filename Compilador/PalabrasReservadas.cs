@@ -10,7 +10,30 @@ namespace Compilador
     {
         private readonly Dictionary<string, int> _mapa = new Dictionary<string, int>
         {
-           
+            // Palabras reservadas
+           { "PROGRAM", 102 },
+           { "VAR", 103 },
+           { "PROCEDURE", 104 },
+           { "BEGIN", 105 },
+           { "END", 106 },
+           { "INT", 107 },
+           { "FLOAT", 108 },
+           { "IF", 109 },
+           { "THEN", 110 },
+           { "ELSE", 111 },
+           { "WHILE", 112 },
+           { "DO", 113 },
+           { "PRINT", 114 },
+           { "WRITELN", 115 },
+           { "WRITE", 116 },
+
+           // Símbolos y Operadores
+           { ";", 120 }, 
+           { ":", 117 },
+           { ",", 121 },
+           { ".", 122 }
+
+            /*
             // Palabras reservadas
                { "VAR", 102 },
                { "INT", 103 },
@@ -44,6 +67,8 @@ namespace Compilador
                { ",", 120 },
                { "(", 121 },
                { ")", 122 }
+            */
+
         };
 
 

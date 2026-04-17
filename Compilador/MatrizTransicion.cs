@@ -6,9 +6,6 @@ using System.Threading.Tasks;
 
 namespace Compilador
 {
-    /* La matriz fue extendida manteniendo la arquitectura del AFD original,
-     agregando nuevos estados para operadores compuestos y comentarios
-    sin romper la lógica previa. */
 
     public class MatrizTransicion
     {

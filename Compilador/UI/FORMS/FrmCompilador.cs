@@ -228,19 +228,17 @@ namespace Compilador.UI.Forms
                 // Confirmación visual
                 txtEstatus.AppendText($"Total de líneas detectadas: {codigoFuente.TotalLineas}" + Environment.NewLine);
 
-                // --- AQUÍ ESTÁ LO NUEVO ---
-
-                // 5. Ejecutar el análisis léxico
+                // --- FASE 1: ANÁLISIS LÉXICO ---
                 AnalizadorLexico lexer = new AnalizadorLexico();
                 ResultadoLexico resultado = lexer.Analizar(codigoFuente);
 
-                // 6. Mostrar los avisos (Léxico iniciado, finalizado, errores, etc.)
+                // Mostrar avisos del léxico
                 foreach (string aviso in resultado.Avisos)
                 {
                     txtEstatus.AppendText(aviso + Environment.NewLine);
                 }
 
-                // 7. Mostrar tokens agrupados por línea (formato requerido por la actividad)
+                // Mostrar tokens agrupados y llenar el Grid
                 var tokensAgrupados = resultado.Tokens
                     .GroupBy(t => t.Linea)
                     .OrderBy(g => g.Key);
@@ -248,18 +246,33 @@ namespace Compilador.UI.Forms
                 foreach (var grupo in tokensAgrupados)
                 {
                     txtTokens.AppendText($"[Linea {grupo.Key}] ");
-
                     foreach (var token in grupo)
                     {
-                        // Mostrar códigos en txtTokens (como lo pide la actividad)
                         txtTokens.AppendText($"[{token.Tipo}] ");
-
-                        // AGREGAR ESTO PARA LLENAR EL GRID
                         gridSimbolos.Rows.Add(token.Linea, token.Tipo, token.Lexema);
                     }
-
-
                     txtTokens.AppendText(Environment.NewLine);
+                }
+
+                // --- FASE 2: ANÁLISIS SINTÁCTICO (NUEVO) ---
+                txtEstatus.AppendText(Environment.NewLine + "Fase 2 [Sintáctico] INICIADO" + Environment.NewLine);
+
+                // Instanciamos el parser y enviamos la lista de tokens
+                var analizadorSintactico = new AnalizadorSintactico();
+                 analizadorSintactico.Parse(resultado.Tokens); 
+
+                // Verificamos si hubo errores sintácticos 
+                if (analizadorSintactico.Errores.Count == 0)
+                {
+                     txtEstatus.AppendText("Análisis Sintáctico finalizado con éxito" + Environment.NewLine); 
+                }
+                else
+                {
+                    // Reportar cada error encontrado de forma clara 
+                    foreach (var error in analizadorSintactico.Errores)
+                    {
+                         txtEstatus.AppendText(error + Environment.NewLine);
+                    }
                 }
 
             }

@@ -16,6 +16,7 @@
 
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmCompilador));
             toolStrip1 = new ToolStrip();
             btnNuevo = new ToolStripButton();
             btnAbrir = new ToolStripButton();
@@ -48,6 +49,7 @@
             // 
             // toolStrip1
             // 
+            toolStrip1.BackColor = Color.FloralWhite;
             toolStrip1.GripStyle = ToolStripGripStyle.Hidden;
             toolStrip1.ImageScalingSize = new Size(24, 24);
             toolStrip1.Items.AddRange(new ToolStripItem[] { btnNuevo, btnAbrir, btnGuardar, btnCompilar, btnTema, btnSalir });
@@ -58,7 +60,7 @@
             // 
             // btnNuevo
             // 
-            btnNuevo.Image = Properties.Resources.NUEVO;
+            btnNuevo.Image = (Image)resources.GetObject("btnNuevo.Image");
             btnNuevo.Name = "btnNuevo";
             btnNuevo.Size = new Size(56, 48);
             btnNuevo.Text = "Nuevo";
@@ -67,7 +69,7 @@
             // 
             // btnAbrir
             // 
-            btnAbrir.Image = Properties.Resources.Abrir;
+            btnAbrir.Image = (Image)resources.GetObject("btnAbrir.Image");
             btnAbrir.Name = "btnAbrir";
             btnAbrir.Size = new Size(46, 48);
             btnAbrir.Text = "Abrir";
@@ -76,7 +78,7 @@
             // 
             // btnGuardar
             // 
-            btnGuardar.Image = Properties.Resources.Guardar;
+            btnGuardar.Image = (Image)resources.GetObject("btnGuardar.Image");
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(66, 48);
             btnGuardar.Text = "Guardar";
@@ -85,7 +87,7 @@
             // 
             // btnCompilar
             // 
-            btnCompilar.Image = Properties.Resources.compilar;
+            btnCompilar.Image = (Image)resources.GetObject("btnCompilar.Image");
             btnCompilar.Name = "btnCompilar";
             btnCompilar.Size = new Size(74, 48);
             btnCompilar.Text = "Compilar";
@@ -94,7 +96,7 @@
             // 
             // btnTema
             // 
-            btnTema.Image = Properties.Resources.icon_nuevo;
+            btnTema.Image = (Image)resources.GetObject("btnTema.Image");
             btnTema.Name = "btnTema";
             btnTema.Size = new Size(49, 48);
             btnTema.Text = "Tema";
@@ -102,7 +104,7 @@
             // 
             // btnSalir
             // 
-            btnSalir.Image = Properties.Resources.exit;
+            btnSalir.Image = (Image)resources.GetObject("btnSalir.Image");
             btnSalir.Name = "btnSalir";
             btnSalir.Size = new Size(42, 48);
             btnSalir.Text = "Salir";
